@@ -3,12 +3,8 @@ flowchart LR
     classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
     classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
     classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
-    k["<b>LocalShellBackend</b><br/>root_dir = ./workspace<br/>timeout = 30<br/>inherit_env = False"]:::code
-    k1["<b>root_dir</b><br/>scopes the file side,<br/>just like episode 06"]:::idea
-    k2["<b>timeout = 30</b><br/>caps how long<br/>a single command may run"]:::idea
-    k3["<b>inherit_env = False</b><br/>your secrets stay out<br/>of the subprocess"]:::idea
+    k["<b>LocalShellBackend</b><br/>FilesystemBackend + real subprocess"]:::code
+    d["<b>root_dir = ./workspace</b> — scopes the file side,<br/>just like episode 06<br/><b>timeout = 30</b> — caps how long one command may run<br/><b>inherit_env = False</b> — your secrets stay out of the subprocess"]:::idea
     w["<b>SAFETY</b><br/>real commands, NO sandbox<br/>whatever runs, runs as you"]:::win
-    k --> k1
-    k --> k2
-    k --> k3
+    k --> d
     k --> w
