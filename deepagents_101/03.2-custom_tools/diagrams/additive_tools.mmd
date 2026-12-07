@@ -1,5 +1,5 @@
 %%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "20px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 60, "padding": 15}}}%%
-flowchart TB
+flowchart LR
     builtin["Built-in tools<br/>ls · read_file · write_file · edit_file<br/>delete · glob · grep · execute · task"] --> all["create_deep_agent(tools=[...])<br/>The agent sees ONE combined set"]
     custom["Your custom tools<br/>word_count · reverse_text · lookup_product<br/>convert_temperature · estimate_delivery"] --> all
     all --> note["tools= ADDS to the built-ins —<br/>it never removes them"]
