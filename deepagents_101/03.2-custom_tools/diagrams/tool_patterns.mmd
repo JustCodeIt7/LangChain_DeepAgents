@@ -1,15 +1,23 @@
-%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "20px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 60, "padding": 15}}}%%
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 60, "padding": 18, "wrappingWidth": 900}}}%%
 flowchart LR
-    subgraph s4["Step 4 — structured return"]
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    subgraph s4["Step 4 — return real data"]
         direction TB
-        r1["return {'price': 9.99,<br/>'in_stock': False}"] --> r2["The model reasons over real data.<br/>Bad input? return {'error': ...} — never raise"]
+        r1["return {'price': 9.99,<br/>'in_stock': False}"]:::code
+        r2["<b>The model reasons over data.</b><br/>Bad input? return<br/>{'error': ...} — never raise"]:::win
+        r1 --> r2
     end
-    subgraph s5["Step 5 — Literal input"]
+    subgraph s5["Step 5 — constrain the input"]
         direction TB
-        l1["scale: Literal['C', 'F']"] --> l2["The schema becomes an enum —<br/>the model can only pick C or F"]
+        l1["scale: Literal['C', 'F']"]:::code
+        l2["<b>The schema becomes an enum</b><br/>the model can only<br/>pick C or F"]:::win
+        l1 --> l2
     end
-    subgraph s6["Step 6 — async tool"]
+    subgraph s6["Step 6 — await inside a tool"]
         direction TB
-        a1["async def estimate_delivery(...)"] --> a2["Awaits I/O inside the tool<br/>without blocking the agent loop"]
+        a1["async def estimate_delivery(...)"]:::code
+        a2["<b>Waits for I/O in the tool</b><br/>without blocking<br/>the agent loop"]:::win
+        a1 --> a2
     end
     s4 ~~~ s5 ~~~ s6

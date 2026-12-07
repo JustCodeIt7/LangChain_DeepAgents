@@ -1,4 +1,4 @@
-%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "actorBkg": "#161b22", "actorBorder": "#58a6ff", "actorTextColor": "#e6edf3", "actorLineColor": "#8b949e", "signalColor": "#8b949e", "signalTextColor": "#e6edf3", "labelBoxBkgColor": "#161b22", "labelBoxBorderColor": "#30363d", "labelTextColor": "#e6edf3", "loopTextColor": "#e6edf3", "noteBkgColor": "#161b22", "noteTextColor": "#e6edf3", "noteBorderColor": "#30363d", "fontSize": "20px"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "actorBkg": "#161b22", "actorBorder": "#58a6ff", "actorTextColor": "#e6edf3", "actorLineColor": "#8b949e", "signalColor": "#8b949e", "signalTextColor": "#e6edf3", "labelBoxBkgColor": "#161b22", "labelBoxBorderColor": "#30363d", "labelTextColor": "#e6edf3", "loopTextColor": "#e6edf3", "noteBkgColor": "#161b22", "noteTextColor": "#e6edf3", "noteBorderColor": "#30363d", "fontSize": "22px"}}}%%
 sequenceDiagram
     participant U as You
     participant M as Model
@@ -9,3 +9,4 @@ sequenceDiagram
     M->>T: 4. tool_call word_count(text=...)
     T-->>M: 5. ToolMessage "4"
     M-->>U: 6. final answer using both results
+    note over M,T: the call → result loop repeats<br/>until the model stops calling tools

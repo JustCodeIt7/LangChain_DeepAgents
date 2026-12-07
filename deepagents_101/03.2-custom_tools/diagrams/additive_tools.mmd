@@ -1,5 +1,12 @@
-%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "20px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 60, "padding": 15}}}%%
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 60, "rankSpacing": 80, "padding": 18, "wrappingWidth": 900}}}%%
 flowchart LR
-    builtin["Built-in tools<br/>ls · read_file · write_file · edit_file<br/>delete · glob · grep · execute · task"] --> all["create_deep_agent(tools=[...])<br/>The agent sees ONE combined set"]
-    custom["Your custom tools<br/>word_count · reverse_text · lookup_product<br/>convert_temperature · estimate_delivery"] --> all
-    all --> note["tools= ADDS to the built-ins —<br/>it never removes them"]
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    b["<b>Built-in tools</b><br/>ls · read_file · write_file<br/>edit_file · glob · grep<br/>execute · task"]:::code
+    c["<b>Your custom tools</b><br/>word_count · reverse_text<br/>lookup_product<br/>convert_temperature<br/>estimate_delivery"]:::code
+    a["<b>create_deep_agent(tools=[...])</b><br/>The agent sees ONE combined set"]:::idea
+    n["<b>tools= ADDS</b><br/>It never removes anything"]:::win
+    b --> a
+    c --> a
+    a --> n

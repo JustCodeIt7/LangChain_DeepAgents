@@ -1,5 +1,12 @@
-%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "20px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 60, "padding": 15}}}%%
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 60, "rankSpacing": 80, "padding": 18, "wrappingWidth": 900}}}%%
 flowchart LR
-    f["Option A — plain function<br/>def word_count(text: str) -> int"] --> schema["Tool schema<br/>name · args · description<br/>(built from the docstring)"]
-    d["Option B — @tool decorator<br/>def reverse_text(text: str) -> str"] --> schema
-    schema --> model["The model reads the schema<br/>to decide when to call it"]
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    f["<b>Option A — plain function</b><br/>def word_count(text) -> int"]:::code
+    d["<b>Option B — @tool decorator</b><br/>def reverse_text(text) -> str"]:::code
+    s["<b>Tool schema</b><br/>name · args · description<br/>built from the docstring"]:::idea
+    m["<b>The model reads the schema</b><br/>and decides when to call it"]:::win
+    f --> s
+    d --> s
+    s --> m
