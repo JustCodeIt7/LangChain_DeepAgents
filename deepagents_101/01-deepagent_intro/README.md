@@ -102,8 +102,10 @@ See `diagrams/architecture.svg` for the visual version.
 
 - `slides.md` — 3-slide Marp deck overview of the episode (`slides.html` is the rendered version). Preview with the Marp VS Code extension or `npx @marp-team/marp-cli slides.md`
 - `diagrams/` — Mermaid sources (`.mmd`) with rendered `.svg`/`.png`:
+  - `episode_roadmap` — the five steps at a glance
   - `architecture` — the deep agent harness at a glance (this episode)
-  - `virtual_filesystem`, `context_management`, `delegation`, `human_in_the_loop` — where the series is headed, previewed early
+  - `built_in_tool_suite` — what comes in the box, tool by tool
+  - `run_and_inspect` — invoke once, then read the message trace
 
 ## Environment Variables
 

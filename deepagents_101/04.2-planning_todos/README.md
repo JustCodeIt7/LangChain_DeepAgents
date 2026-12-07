@@ -98,6 +98,7 @@ See `diagrams/stream_updates.svg` and `diagrams/todo_lifecycle.svg` for the visu
 
 - `slides.md` — 3-slide Marp deck overview of the episode (`slides.html` is the rendered version). Preview with the Marp VS Code extension or `npx @marp-team/marp-cli slides.md`
 - `diagrams/` — Mermaid sources (`.mmd`) with rendered `.svg`/`.png`:
+  - `episode_roadmap` — the five steps at a glance
   - `middleware_optin` — the one line that adds `write_todos`
   - `todo_lifecycle` — pending → in-progress → completed
   - `stream_updates` — how `stream_mode="updates"` exposes each revision

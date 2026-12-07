@@ -86,10 +86,10 @@ That's why the pirate agent still knows how to use every built-in tool. The scri
 
 - `slides.md` — 3-slide Marp deck overview of the episode (`slides.html` is the rendered version). Preview with the Marp VS Code extension or `npx @marp-team/marp-cli slides.md`
 - `diagrams/` — Mermaid sources (`.mmd`) with rendered `.svg`/`.png`:
+  - `episode_roadmap` — the five steps at a glance
   - `model_options` — string vs instance, and what each buys you
   - `prompt_composition` — your prompt first, framework guidance after
   - `debug_trace` — what `debug=True` prints, step by step
-  - `provider_profiles` — the same agent on different providers
 
 ## Environment Variables
 
