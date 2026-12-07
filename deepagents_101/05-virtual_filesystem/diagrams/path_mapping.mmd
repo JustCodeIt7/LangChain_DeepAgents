@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    p1["<b>agent asks for /shopping.md</b>"]:::code
+    p2["<b>agent asks for /greeting.txt</b>"]:::code
+    m1["<b>lands at workspace/shopping.md</b><br/>a real file on disk"]:::win
+    m2["<b>lands at workspace/greeting.txt</b><br/>a real file on disk"]:::win
+    w["<b>the trap</b><br/>asking for workspace/shopping.md<br/>would create workspace/workspace/ —<br/>root_dir already scopes the path"]:::idea
+    p1 --> m1
+    p2 --> m2
+    p1 -.- w
