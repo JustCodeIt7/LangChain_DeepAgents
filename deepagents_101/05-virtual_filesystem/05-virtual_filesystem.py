@@ -57,10 +57,9 @@ agent = create_deep_agent(
 # The agent reads state, so `files` is passed alongside `messages`.
 # edit_file swaps one exact string for another, so tell the agent WHERE the
 # new line goes — "append to the end" gives a small model nothing to match on.
-task = (
-    "Use ls on /notes, then read_file /notes/todo.md, then use edit_file to add "
-    "the line '- [ ] record episode 5' after the line '- [ ] write tutorial'."
-)
+task = """Use `ls` on `/notes`, then read `/notes/todo.md` with `read_file`. 
+        Next, use `edit_file` to add the line `- [ ] record episode 5` after the line `-        [ ] write tutorial`.
+        """
 result = agent.invoke({"messages": [{"role": "user", "content": task}], "files": seed_files})
 # print(result["messages"])
 # %% Step 5: Which filesystem tools did it reach for?
@@ -90,3 +89,4 @@ followup = agent.invoke(
 )
 print(f"[bold green]Follow-up answer:[/bold green] {text_of(followup['messages'][-1])}")
 # %%
+
