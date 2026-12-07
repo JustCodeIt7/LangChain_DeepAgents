@@ -2,11 +2,13 @@
 sequenceDiagram
     participant U as You
     participant M as Model
-    participant T as Your tools
-    U->>M: 1. "reverse this, then count the words"
-    M->>T: 2. tool_call reverse_text(text=...)
-    T-->>M: 3. ToolMessage "nuf era stnega peed"
-    M->>T: 4. tool_call word_count(text=...)
-    T-->>M: 5. ToolMessage "4"
-    M-->>U: 6. final answer using both results
+    participant T as Tools: built-in + custom
+    U->>M: Task 1: write 'deep agents are fun' to /demo.txt, read it, reverse + count
+    M->>T: write_file(/demo.txt)
+    T-->>M: Updated file /demo.txt
+    M->>T: read_file(/demo.txt)
+    T-->>M: "1  deep agents are fun"
+    M->>T: word_count(...) + reverse_text(...)
+    T-->>M: 5  ·  "nuf era stnega peed  1"
+    M-->>U: Final answer with both results
     note over M,T: the call → result loop repeats<br/>until the model stops calling tools
