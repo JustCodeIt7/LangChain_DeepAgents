@@ -3,12 +3,22 @@ flowchart LR
     classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
     classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
     classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
-    q1["<b>1 · Read /secrets/api_key.md</b>"]:::code
-    q2["<b>2 · Write /secrets/api_key.md</b>"]:::code
-    q3["<b>3 · Write /notes/scratch.md</b>"]:::code
-    r1["<b>allowed</b><br/>the rule covers 'write' only,<br/>a read never matches —<br/>unmatched = allowed"]:::win
-    r2["<b>denied</b><br/>the rule matches,<br/>mode='deny' — refused<br/>BEFORE the tool runs"]:::idea
-    r3["<b>allowed</b><br/>no rule matches<br/>→ allowed"]:::win
-    q1 --> r1
-    q2 --> r2
-    q3 --> r3
+    subgraph a1["Attempt 1 · read"]
+        direction TB
+        q1["<b>Read</b><br/>/secrets/api_key.md"]:::code
+        r1["<b>allowed</b><br/>the rule covers 'write' only —<br/>a read never matches;<br/>unmatched = allowed"]:::win
+        q1 --> r1
+    end
+    subgraph a2["Attempt 2 · write"]
+        direction TB
+        q2["<b>Write</b><br/>/secrets/api_key.md"]:::code
+        r2["<b>denied</b><br/>the rule matches,<br/>mode='deny' — refused<br/>BEFORE the tool runs"]:::idea
+        q2 --> r2
+    end
+    subgraph a3["Attempt 3 · write"]
+        direction TB
+        q3["<b>Write</b><br/>/notes/scratch.md"]:::code
+        r3["<b>allowed</b><br/>no rule matches<br/>→ allowed"]:::win
+        q3 --> r3
+    end
+    a1 ~~~ a2 ~~~ a3
