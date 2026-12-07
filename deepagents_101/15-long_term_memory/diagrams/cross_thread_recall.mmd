@@ -7,5 +7,5 @@ sequenceDiagram
     A->>S: write_file /memories/preferences.md
     note over A,S: the store keeps the file<br/>outside any conversation history
     U->>A: thread 'friday': "Suggest a dinner"
-    note over U,A: new thread_id = no shared history;<br/>memory=[MEMORY_FILE] reloads the file<br/>into the system prompt
+    note over U,A: new thread_id = no shared history —<br/>memory=[MEMORY_FILE] reloads the file<br/>into the system prompt
     A-->>U: a vegetarian suggestion —<br/>from the memory file alone
