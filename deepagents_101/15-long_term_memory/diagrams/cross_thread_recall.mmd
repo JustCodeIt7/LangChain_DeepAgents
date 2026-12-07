@@ -1,0 +1,11 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "actorBkg": "#161b22", "actorBorder": "#58a6ff", "actorTextColor": "#e6edf3", "actorLineColor": "#8b949e", "signalColor": "#8b949e", "signalTextColor": "#e6edf3", "labelBoxBkgColor": "#161b22", "labelBoxBorderColor": "#58a6ff", "labelTextColor": "#e6edf3", "loopTextColor": "#d29922", "noteBkgColor": "#161b22", "noteTextColor": "#e6edf3", "noteBorderColor": "#d29922", "fontSize": "22px"}}}%%
+sequenceDiagram
+    participant U as You
+    participant A as Agent
+    participant S as Store
+    U->>A: thread 'monday': "I'm vegetarian — save it"
+    A->>S: write_file /memories/preferences.md
+    note over A,S: the store keeps the file<br/>outside any conversation history
+    U->>A: thread 'friday': "Suggest a dinner"
+    note over U,A: new thread_id = no shared history —<br/>memory=[MEMORY_FILE] reloads the file<br/>into the system prompt
+    A-->>U: a vegetarian suggestion —<br/>from the memory file alone

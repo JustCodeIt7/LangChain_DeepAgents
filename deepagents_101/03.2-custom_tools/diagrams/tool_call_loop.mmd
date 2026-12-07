@@ -1,10 +1,14 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "actorBkg": "#161b22", "actorBorder": "#58a6ff", "actorTextColor": "#e6edf3", "actorLineColor": "#8b949e", "signalColor": "#8b949e", "signalTextColor": "#e6edf3", "labelBoxBkgColor": "#161b22", "labelBoxBorderColor": "#30363d", "labelTextColor": "#e6edf3", "loopTextColor": "#e6edf3", "noteBkgColor": "#161b22", "noteTextColor": "#e6edf3", "noteBorderColor": "#30363d", "fontSize": "22px"}}}%%
 sequenceDiagram
     participant U as You
     participant M as Model
-    participant T as reverse_text / word_count
-    U->>M: "reverse this, then count the words"
-    M->>T: tool_call reverse_text(text=...)
-    T-->>M: ToolMessage "nuf era stnega peed"
-    M->>T: tool_call word_count(text=...)
-    T-->>M: ToolMessage "4"
-    M-->>U: final answer using both results
+    participant T as Tools: built-in + custom
+    U->>M: Task 1: write 'deep agents are fun' to /demo.txt, read it, reverse + count
+    M->>T: write_file(/demo.txt)
+    T-->>M: Updated file /demo.txt
+    M->>T: read_file(/demo.txt)
+    T-->>M: "1  deep agents are fun"
+    M->>T: word_count(...) + reverse_text(...)
+    T-->>M: 5  ·  "nuf era stnega peed  1"
+    M-->>U: Final answer with both results
+    note over M,T: the call → result loop repeats<br/>until the model stops calling tools

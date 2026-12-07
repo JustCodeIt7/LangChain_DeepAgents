@@ -1,0 +1,16 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef ep fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    e4["<b>ep. 04 · Planning</b><br/>write_todos /<br/>TodoListMiddleware"]:::ep
+    e5["<b>ep. 05 · Virtual filesystem</b><br/>StateBackend —<br/>files live in state"]:::ep
+    e9["<b>ep. 09 · Subagents</b><br/>delegation with<br/>isolated context"]:::ep
+    e17["<b>ep. 17 · Streaming</b><br/>watch the agent<br/>work step by step"]:::ep
+    agent["<b>create_deep_agent(...)</b><br/>backend · middleware ·<br/>subagents · system_prompt"]:::code
+    out["<b>The research agent</b><br/>plans · delegates to analyst ·<br/>writes /report.md"]:::win
+    e4 --> agent
+    e5 --> agent
+    e9 --> agent
+    e17 --> agent
+    agent --> out

@@ -1,4 +1,10 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
 flowchart LR
-    sp["Your system_prompt<br/>personality and behavior"] --> asm["Prompt assembly"]
-    fw["Framework base prompt<br/>tool guidance for the built-in tools"] --> asm
-    asm --> final["Final system message<br/>your prompt first, tool guidance appended"]
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    p["<b>Your system_prompt</b><br/>'You are a pirate. Answer every<br/>question in pirate speak, briefly.'"]:::code
+    fw["<b>The framework's own instructions</b><br/>tool guidance for write_file,<br/>task, and the rest of the suite"]:::code
+    p --> asm["<b>Prompt assembly</b><br/>yours is placed FIRST<br/>framework guidance appended after"]:::idea
+    fw --> asm
+    asm --> f["<b>Final system message</b><br/>persona first · tool guidance after<br/>the agent keeps all built-in knowledge"]:::win

@@ -1,11 +1,21 @@
-flowchart TB
-    subgraph orch["Orchestrator context"]
-        m1["user request"] --> m2["task(subagent_type='critic')"]
-        m2 --> m3["ToolMessage: three bullets"]
-        m3 --> m4["one-sentence summary"]
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","edgeLabelBackground":"#0d1117","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    subgraph orch["Orchestrator — your main agent"]
+        direction TB
+        o1["sees the user request"]:::code
+        o2["calls task(subagent_type='critic',<br/>description=...)"]:::code
+        o3["receives ONE ToolMessage<br/>with the final answer"]:::win
+        o1 --> o2 --> o3
     end
-    subgraph sub["Subagent context — fresh and separate"]
-        s1["its own system_prompt"] --> s2["its own reasoning turns"] --> s3["its own tool calls"]
+    subgraph sub["critic subagent — isolated context"]
+        direction TB
+        s1["gets the description<br/>as its task brief"]:::code
+        s2["runs its own turns with<br/>its own system_prompt"]:::idea
+        s3["scratch work stays here"]:::idea
+        s1 --> s2 --> s3
     end
-    m2 -.->|brief| s1
-    s3 -.->|final answer only| m3
+    o2 --> s1
+    s3 -.->|final answer only| o3

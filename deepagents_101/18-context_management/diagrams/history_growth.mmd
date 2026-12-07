@@ -1,8 +1,19 @@
-flowchart TB
-    subgraph without["Without summarization"]
-        w["2 -> 4 -> 6 -> 8 -> 10 messages<br/>climbs until the context window breaks"]
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef plain fill:#161b22,stroke:#8b949e,stroke-width:2px,color:#e6edf3;
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    subgraph without["Without summarization — climbs forever"]
+        direction LR
+        a1["2 msgs"]:::plain --> a2["4"]:::plain --> a3["6"]:::plain --> a4["8"]:::plain --> a5["10 → …"]:::plain
     end
-    subgraph with["With SummarizationMiddleware"]
-        s["2 -> 4 -> compressed -> 4 -> compressed<br/>plateaus as old turns fold into a summary"]
+    subgraph withs["With trigger 4 · keep 2"]
+        direction TB
+        b1["history crosses 4 —<br/>the trigger fires"]:::idea
+        b2["early turns folded<br/>into one summary"]:::code
+        b3["2 newest kept<br/>verbatim"]:::code
+        b4["<b>count plateaus</b><br/>history stays compact"]:::win
+        b1 --> b2 --> b3 --> b4
     end
-    with --> proof["Ask about an early turn afterwards:<br/>it still answers correctly"]
+    without ~~~ withs

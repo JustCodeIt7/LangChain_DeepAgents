@@ -1,0 +1,15 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    s["<b>seed_workspace()</b><br/>recreates the sample files<br/>every run starts from a known state"]:::idea
+    s --> ws
+    subgraph ws["<b>WORKSPACE — ./workspace</b>"]
+        direction TB
+        d1["data/fruits.txt<br/>apple · banana · cherry"]:::code
+        d2["data/colors.txt<br/>red · blue · green"]:::code
+        d3["notes.md<br/>status: draft"]:::code
+        d4["data/veggies.txt<br/>absent at first —<br/>the agent creates it in prompt 2"]:::idea
+    end
+    ws --> b["<b>LocalShellBackend(root_dir=WORKSPACE, timeout=30)</b><br/>file tools and execute are both jailed here"]:::win

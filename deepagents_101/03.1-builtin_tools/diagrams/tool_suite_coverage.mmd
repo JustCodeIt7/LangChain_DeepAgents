@@ -1,0 +1,21 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    subgraph core["<b>Comes with create_deep_agent</b>"]
+        direction TB
+        c1["ls · read_file · write_file<br/>edit_file · glob · grep · delete"]:::code
+        c2["task — spawn a subagent<br/>to handle work in isolation"]:::code
+    end
+    subgraph bck["<b>LocalShellBackend adds</b>"]
+        direction TB
+        e1["execute — run shell commands<br/>jailed to root_dir=WORKSPACE<br/>timeout=30 caps runaway commands"]:::code
+    end
+    subgraph mw["<b>TodoListMiddleware adds</b>"]
+        direction TB
+        w1["write_todos — the planning tool<br/>opt-in since deepagents 0.7"]:::code
+    end
+    core ~~~ bck ~~~ mw
+    core --> a["<b>One agent, every harness tool</b><br/>file tools + execute + planning<br/>all confined to ./workspace"]:::win
+    bck --> a
+    mw --> a

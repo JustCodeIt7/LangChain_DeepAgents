@@ -1,5 +1,24 @@
-flowchart TB
-    agent["One agent + one checkpointer"] --> a["thread_id 'alice'<br/>4 messages<br/>knows the number is 42"]
-    agent --> b["thread_id 'bob'<br/>2 messages<br/>has never heard of it"]
-    a --> note["Same deployment, separate histories<br/>this is how you serve many users safely"]
-    b --> note
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    ag["<b>one agent, one checkpointer</b><br/>config carries the thread_id"]:::code
+    subgraph ta["thread 'alice' — history grows"]
+        direction TB
+        a1["user: My favorite number is 42."]:::code
+        a2["user: What is my favorite number?"]:::code
+        a3["agent: 42 — remembered"]:::win
+        a1 --> a2 --> a3
+    end
+    subgraph tb["thread 'bob' — starts empty"]
+        direction TB
+        b1["user: What is my favorite number?"]:::code
+        b2["agent: no idea — separate history"]:::idea
+        b1 --> b2
+    end
+    g["<b>agent.get_state(thread_id)</b><br/>reads back each thread's<br/>stored messages"]:::win
+    ag --> ta
+    ag --> tb
+    ta --> g
+    tb --> g

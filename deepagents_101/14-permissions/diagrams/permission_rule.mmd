@@ -1,0 +1,14 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 55, "rankSpacing": 70, "padding": 18, "wrappingWidth": 900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    subgraph rule["One rule — FilesystemPermission(...)"]
+        direction LR
+        o["<b>operations=['write']</b><br/>only 'write' is covered —<br/>a read falls through"]:::idea
+        p["<b>paths=['/secrets/**']</b><br/>absolute, start with '/'<br/>** matches recursively"]:::idea
+        m["<b>mode='deny'</b><br/>allow · deny · interrupt"]:::code
+        o --> p --> m
+    end
+    w["<b>First match wins</b><br/>order specific → general;<br/>unmatched = allowed"]:::win
+    rule --> w

@@ -1,5 +1,13 @@
-flowchart TB
-    subgraph harness["Deep Agents — the agent harness (built on LangChain · LangGraph runtime)"]
-        direction TB
-        ee["Execution Environment<br/><br/>tools · virtual filesystem<br/>optional sandboxed code execution"] ~~~ cm["Context Management<br/><br/>memory · skill loading<br/>automatic summarization"] ~~~ del["Delegation<br/><br/>subagents<br/>structured task planning"] ~~~ steer["Steering<br/><br/>human-in-the-loop approvals<br/>declarative filesystem permission rules"]
-    end
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    m["<b>You pass</b><br/>model='ollama:qwen3.5:2b'<br/>system_prompt='You are a concise assistant'"]:::code
+    m --> f["<b>create_deep_agent()</b><br/>the single entry point<br/>of the whole framework"]:::idea
+    f --> a["<b>A deep agent =</b><br/>a regular LangChain agent<br/><b>PLUS a built-in suite</b>"]:::idea
+    a --> t1["<b>Filesystem</b><br/>ls · read_file · write_file<br/>edit_file · delete"]:::win
+    a --> t2["<b>Search</b><br/>glob · grep"]:::win
+    a --> t3["<b>Shell</b><br/>execute — needs a<br/>shell backend (ep. 07)"]:::win
+    a --> t4["<b>Delegation</b><br/>task — subagents (ep. 09)"]:::win
+    a --> t5["<b>Planning</b><br/>write_todos — opt-in (ep. 04)"]:::win

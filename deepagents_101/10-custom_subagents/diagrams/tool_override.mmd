@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    o["<b>Orchestrator</b><br/>built-in tools<br/>plus everything inherited"]:::code
+    d["<b>converter dict</b><br/>tools=[celsius_to_fahrenheit]<br/>model=MODEL"]:::code
+    r1["<b>tools= REPLACES</b><br/>not adds — the subagent sees<br/>exactly this one tool"]:::idea
+    r2["<b>model= OVERRIDES</b><br/>swap the brain per sub-task —<br/>cheaper or larger, your call"]:::idea
+    w["<b>converter subagent</b><br/>narrow toolkit, own brain"]:::win
+    o --> d
+    d --> r1 --> w
+    d --> r2 --> w

@@ -1,0 +1,18 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
+sequenceDiagram
+    participant U as You
+    participant A as Agent
+    participant S as InMemorySaver
+    U->>A: 'alice' — My favorite number is 42.
+    note over A,S: the thread_id in config picks<br/>which history to replay
+    A->>S: save checkpoint after the step
+    S-->>A: stored
+    A-->>U: one short reply
+    U->>A: 'alice' — What is my favorite number?
+    A->>S: load checkpoint for 'alice'
+    S-->>A: turn 1 history restored
+    A-->>U: 42 — it remembers
+    U->>A: 'bob' — What is my favorite number?
+    A->>S: load checkpoint for 'bob'
+    S-->>A: nothing stored — empty thread
+    A-->>U: has no idea

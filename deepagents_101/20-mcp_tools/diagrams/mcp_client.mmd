@@ -1,6 +1,14 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","edgeLabelBackground":"#0d1117","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
 flowchart LR
-    cfg["server_config<br/>transport · command · args"] --> client["MultiServerMCPClient"]
-    client -->|get_tools| srv["mcp_server.py subprocess<br/>exposes check_stock"]
-    srv -->|tool descriptions| tools["Ordinary LangChain tools"]
-    tools --> agent["create_deep_agent(tools=tools)"]
-    agent --> note["Indistinguishable from ep. 03's hand-written tools"]
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    cfg["<b>server_config</b><br/>'inventory' → stdio<br/>command: sys.executable<br/>args: mcp_server.py"]:::code
+    cli["<b>MultiServerMCPClient</b><br/>(server_config)"]:::code
+    gt["<b>await client.get_tools()</b><br/>starts the server,<br/>asks what it can do"]:::idea
+    srv["<b>mcp_server.py</b><br/>FastMCP('inventory')<br/>@mcp.tool() check_stock"]:::code
+    tools["<b>One tool, no ceremony</b><br/>check_stock(product) —<br/>a plain LangChain tool,<br/>goes into tools= like ep. 03"]:::win
+    cfg --> cli
+    cli --> gt
+    gt -->|starts subprocess| srv
+    gt -->|returns| tools

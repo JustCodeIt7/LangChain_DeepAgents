@@ -1,9 +1,20 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
 flowchart LR
-    subgraph a["Option A — model as a string"]
-        s["'ollama:qwen3.5:2b'<br/>provider:model"] --> icm["init_chat_model<br/>default parameters"]
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    subgraph A["<b>Option A — model as a string</b>"]
+        direction TB
+        s1["MODEL = 'ollama:qwen3.5:2b'<br/>any LangChain provider works:<br/>ollama · openai · anthropic · google_genai"]:::code
+        s2["deepagents hands it to<br/>init_chat_model for you<br/>with default parameters"]:::idea
+        s1 --> s2
     end
-    subgraph b["Option B — model as an instance"]
-        inst["init_chat_model(MODEL, temperature=0)<br/>or a provider class directly"]
+    subgraph B["<b>Option B — model as an instance</b>"]
+        direction TB
+        i1["llm = init_chat_model(MODEL, temperature=0)<br/>tune temperature · max_tokens<br/>timeouts · base_url yourself"]:::code
+        i2["deepagents uses<br/>the instance as-is"]:::idea
+        i1 --> i2
     end
-    icm --> cda["create_deep_agent(model=...)"]
-    inst --> cda
+    A ~~~ B
+    A --> c["<b>create_deep_agent(model=...)</b><br/>same agent either way —<br/>the string is sugar for init_chat_model"]:::win
+    B --> c

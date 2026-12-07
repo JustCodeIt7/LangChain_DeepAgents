@@ -1,13 +1,15 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
 sequenceDiagram
     participant U as You
-    participant G as LangGraph (stream)
+    participant G as LangGraph graph
     participant M as Model node
     participant T as Tool node
-    U->>G: stream({"messages": [...]}, stream_mode="updates")
-    G->>M: model step — printed
-    M-->>G: tool call
-    G->>T: tool step — printed
+    U->>G: invoke — "Say the word 'ready' and nothing else"
+    Note over G: debug=True prints<br/>every node as it executes
+    G->>M: step 1 — printed to stdout
+    M-->>G: tool call (or final text)
+    G->>T: step 2 — printed to stdout
     T-->>G: tool result
-    G->>M: model step — printed
-    M-->>G: final answer
-    G-->>U: result
+    G->>M: step 3 — printed to stdout
+    M-->>G: final text
+    G-->>U: Final answer: ready
