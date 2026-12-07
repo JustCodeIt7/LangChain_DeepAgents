@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
+sequenceDiagram
+    participant U as You
+    participant O as Orchestrator
+    participant C as converter
+    participant P as poet
+    U->>O: Convert 25 degrees Celsius to Fahrenheit,<br/>and write a haiku about winter
+    note over O: coordinator prompt routes —<br/>temperatures to converter, poems to poet
+    O->>C: task tool — temperature sub-task
+    C-->>O: 25 C is 77 F
+    O->>P: task tool — poem sub-task
+    P-->>O: a three-line haiku
+    O-->>U: both results in one sentence

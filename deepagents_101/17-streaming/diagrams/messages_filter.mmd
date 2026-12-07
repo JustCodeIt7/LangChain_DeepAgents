@@ -1,7 +1,11 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
 flowchart LR
-    raw["Every chunk from stream_mode='messages'"] --> f1{"metadata['lc_source']<br/>== 'summarization'?"}
-    f1 -->|yes| drop1["Skip — internal machinery"]
-    f1 -->|no| f2{"AIMessageChunk?"}
-    f2 -->|"no (ToolMessage etc.)"| drop2["Skip"]
-    f2 -->|yes| f3["Content may be a str OR content blocks<br/>join block['text'] for OpenAI-style"]
-    f3 --> out["Print to the user"]
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    raw["<b>The raw stream</b><br/>yields (message_chunk, metadata)<br/>TUPLES — not plain chunks"]:::idea
+    f1["<b>Filter 1 — skip machinery</b><br/>metadata['lc_source'] ==<br/>'summarization' → skip"]:::code
+    f2["<b>Filter 2 — keep the assistant</b><br/>only AIMessageChunk;<br/>tool results dropped"]:::code
+    f3["<b>Normalize content</b><br/>list of blocks? →<br/>join the text parts"]:::code
+    out["<b>print(content, end='')</b><br/>live tokens as the model<br/>produces them"]:::win
+    raw --> f1 --> f2 --> f3 --> out

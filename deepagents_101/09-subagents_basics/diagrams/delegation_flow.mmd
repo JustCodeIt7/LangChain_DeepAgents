@@ -1,0 +1,12 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
+sequenceDiagram
+    participant U as You
+    participant O as Orchestrator
+    participant C as critic subagent
+    U->>O: Please critique this sentence
+    note over O: description in subagents=[...] tells it<br/>WHEN to delegate
+    O->>C: task tool — critique request as description
+    note over C: isolated context — its own<br/>system_prompt, its own turns
+    C-->>O: three bullet points of feedback
+    O-->>U: one-sentence summary of the feedback
+    note over O: the subagent's internal turns<br/>never enter this history

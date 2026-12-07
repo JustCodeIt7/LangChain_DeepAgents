@@ -1,0 +1,9 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef step fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    a["<b>Step 1 · Setup</b><br/>MODEL string · ask() helper<br/>one QUESTION reused everywhere"]:::step
+    b["<b>Steps 2–3 · Two ways to pass a model</b><br/>'provider:model' string<br/>vs a tuned instance"]:::step
+    c["<b>Step 4 · system_prompt</b><br/>your persona goes FIRST<br/>framework guidance is appended"]:::step
+    d["<b>Step 5 · debug=True</b><br/>watch every LangGraph node<br/>as it runs"]:::win
+    a --> b --> c --> d

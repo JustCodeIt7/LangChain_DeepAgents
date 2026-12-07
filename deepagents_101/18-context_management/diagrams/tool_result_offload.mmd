@@ -1,10 +1,11 @@
-sequenceDiagram
-    participant A as Agent
-    participant T as A tool with a huge result
-    participant B as Backend (filesystem)
-    A->>T: tool call
-    T-->>A: 200k-token response
-    Note over A,B: automatic — result exceeds ~20k tokens
-    A->>B: write the full result to a file
-    B-->>A: short preview + file path in the conversation
-    A->>B: read_file later, only if the details are needed
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    big["<b>A huge tool result</b><br/>over ~20k tokens —<br/>one giant API response"]:::idea
+    off["<b>Automatic offload</b><br/>deepagents writes it to a<br/>file in the backend"]:::code
+    prev["<b>History keeps</b><br/>a short preview +<br/>the file path"]:::code
+    read["<b>On demand</b><br/>the agent read_file<br/>it back when needed"]:::code
+    w["<b>The payoff</b><br/>one giant response can never<br/>blow up the whole conversation"]:::win
+    big --> off --> prev --> read --> w

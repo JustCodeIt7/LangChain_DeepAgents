@@ -1,0 +1,10 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    sch["<b>class BookReview(BaseModel)</b><br/>title: str · rating: int<br/>one_liner: str"]:::code
+    ag["<b>create_deep_agent</b><br/>response_format=BookReview"]:::code
+    ask["<b>agent.invoke</b><br/>review The Hobbit,<br/>no tools"]:::code
+    res["<b>result['structured_response']</b><br/>a validated BookReview object"]:::win
+    use["<b>use it like Python</b><br/>review.rating draws the stars<br/>model_dump_json() feeds an API or DB"]:::win
+    sch --> ag --> ask --> res --> use

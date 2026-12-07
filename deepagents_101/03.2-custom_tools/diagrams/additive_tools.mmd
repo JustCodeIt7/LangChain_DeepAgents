@@ -1,8 +1,12 @@
-flowchart TB
-    subgraph agent["create_deep_agent(tools=[word_count, reverse_text])"]
-        direction LR
-        builtin["Built-in suite<br/>ls · read_file · write_file · edit_file<br/>delete · glob · grep · execute · task"]
-        custom["Your tools<br/>word_count · reverse_text"]
-    end
-    builtin --> all["One combined tool set<br/>tools= ADDS, it never replaces"]
-    custom --> all
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 60, "rankSpacing": 80, "padding": 18, "wrappingWidth": 900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    b["<b>Built-in tools stay</b><br/>ls · read_file · write_file<br/>edit_file · glob · grep"]:::code
+    c["<b>Your five custom tools</b><br/>word_count · reverse_text<br/>lookup_product<br/>convert_temperature<br/>estimate_delivery"]:::code
+    a["<b>create_deep_agent(tools=[...])</b><br/>Step 7: the agent sees ONE set"]:::idea
+    n["<b>tools= ADDS</b><br/>It never removes anything"]:::win
+    b --> a
+    c --> a
+    a --> n

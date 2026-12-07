@@ -1,4 +1,12 @@
-flowchart TB
-    s["skills=['/skills']"] --> be{"Which backend?"}
-    be -->|"StateBackend (default)"| fail["Virtual FS — cannot see your disk<br/>skills silently never load"]
-    be -->|"FilesystemBackend(root_dir=EPISODE_DIR)"| ok["Reads the real skills/ folder<br/>path given as the BACKEND sees it: /skills"]
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 55, "rankSpacing": 70, "padding": 18, "wrappingWidth": 900}}}%%
+flowchart LR
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    g["<b>Skills load THROUGH<br/>the agent's backend</b><br/>never off the host OS"]:::idea
+    bad["<b>default StateBackend</b><br/>a virtual filesystem —<br/>skills silently never load"]:::idea
+    good["<b>the fix</b><br/>FilesystemBackend(<br/>root_dir=EPISODE_DIR, virtual_mode=True)<br/>skills=['/skills']"]:::code
+    ok["<b>the backend sees the disk</b><br/>give the path as the backend<br/>sees it: '/skills' — not an OS path"]:::win
+    g --> bad
+    g --> good
+    good --> ok

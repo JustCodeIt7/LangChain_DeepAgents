@@ -1,0 +1,9 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 70, "padding": 18, "wrappingWidth": 900}}}%%
+flowchart LR
+    classDef step fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    a["<b>Steps 1–3 · Define tools</b><br/>plain function vs @tool decorator"]:::step
+    b["<b>Steps 4–6 · Shape the contract</b><br/>dict return · Literal · async"]:::step
+    c["<b>Step 7 · Wire into the agent</b><br/>tools= adds, never replaces"]:::step
+    d["<b>Steps 8–9 · Run and trace</b><br/>task prompts + the tool-call loop"]:::win
+    a --> b --> c --> d

@@ -1,0 +1,18 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
+sequenceDiagram
+    participant U as You
+    participant L as Lead
+    participant A as Analyst
+    participant F as StateBackend
+    U->>L: brief — research solar, wind, storage
+    Note over L: write_todos — plan the workflow (ep. 04)
+    L->>F: ls /corpus/
+    F-->>L: solar.md · wind.md · storage.md
+    loop once per source file
+        L->>A: task — read one /corpus/ file
+        A->>F: read_file
+        F-->>A: full source text
+        A-->>L: 2–3 bullets of key facts
+    end
+    L->>F: write_file /report.md — synthesis + Sources
+    L-->>U: report written — every step streamed live

@@ -1,14 +1,16 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
 sequenceDiagram
-    participant M as asyncio.run(main())
-    participant C as MultiServerMCPClient
-    participant S as MCP server subprocess
-    participant A as Deep agent
-    M->>C: await client.get_tools()
-    C->>S: start + list tools
-    S-->>C: check_stock(item)
-    C-->>M: [LangChain tools]
-    M->>A: create_deep_agent(tools=tools)
-    M->>A: await agent.ainvoke({"messages": [...]})
-    A->>S: check_stock("widgets")
-    S-->>A: stock numbers
-    A-->>M: final answer
+    participant C as Your code
+    participant K as MCP client
+    participant S as mcp_server.py
+    participant A as Agent
+    C->>K: MultiServerMCPClient(server_config)
+    C->>K: await get_tools()
+    K->>S: start subprocess + ask for tools
+    S-->>K: tool list — check_stock
+    K-->>C: tools — plain LangChain tools
+    Note over C,K: loading completes BEFORE the agent is built —<br/>get_tools() must be awaited first
+    C->>A: create_deep_agent(tools=tools)
+    C->>A: await agent.ainvoke(question)
+    A-->>C: answer + tool calls
+    Note over C,A: everything MCP is async —<br/>the .py wraps Steps 3–5 in<br/>async def main() + asyncio.run(main())

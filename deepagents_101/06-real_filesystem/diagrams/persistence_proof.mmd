@@ -1,0 +1,11 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
+sequenceDiagram
+    participant U as You
+    participant A as Agent
+    participant D as Real disk
+    U->>A: add '- eggs' to /shopping.md + create /greeting.txt
+    A->>D: write_file /shopping.md
+    A->>D: write_file /greeting.txt
+    D-->>A: files written under workspace/
+    A-->>U: final answer
+    note over U,D: Step 5 — plain Python reads both files,<br/>and the changes outlive the run

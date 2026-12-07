@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","edgeLabelBackground":"#0d1117","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    lead["<b>Orchestrator</b><br/>research lead"]:::code
+    task["<b>task: analyst</b><br/>read /corpus/solar.md,<br/>reply with key facts"]:::idea
+    an["<b>analyst subagent</b><br/>its OWN isolated context<br/>(ep. 09)"]:::idea
+    src["<b>/corpus/solar.md</b><br/>full source text"]:::code
+    bullets["<b>2–3 bullets back</b><br/>only the short summary<br/>returns to the lead"]:::win
+    lead --> task --> an
+    an -->|read_file| src
+    src -->|facts only| bullets

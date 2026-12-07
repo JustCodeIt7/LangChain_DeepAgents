@@ -1,0 +1,10 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    p1["<b>Turn 1</b><br/>plan two items · ls data · read fruits<br/><b>write_todos · ls · read_file</b>"]:::code
+    p1 --> p2["<b>Turn 2</b><br/>create veggies.txt · edit draft → final<br/><b>write_file · edit_file</b>"]:::code
+    p2 --> p3["<b>Turn 3</b><br/>find .txt files · find 'blue' · wc -l<br/><b>glob · grep · execute</b>"]:::code
+    p4["<b>Turn 4</b><br/>delegate counting · delete veggies.txt<br/><b>task · delete · write_todos</b>"]:::code
+    p4 --> p5["<b>Turn 5</b><br/>remove a file<br/><b>delete</b>"]:::code
+    p5 --> p6["<b>Turn 6</b><br/>list every built-in tool · write tools.md<br/><b>write_file · edit_file</b>"]:::code

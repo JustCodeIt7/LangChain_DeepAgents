@@ -1,12 +1,14 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
 sequenceDiagram
     participant U as Your loop
-    participant G as agent.stream(stream_mode="updates")
+    participant G as agent.stream
     participant M as Model node
-    participant T as write_todos
-    G-->>U: chunk {model: ...}
-    M->>T: write_todos([3 steps])
-    G-->>U: chunk with "todos" — revision 1
-    Note over M,T: agent works the steps
-    M->>T: write_todos(status updates)
-    G-->>U: chunk with "todos" — revision 2
-    G-->>U: chunk with the final answer
+    participant T as write_todos tool
+    U->>G: stream({"messages": [task]}) with stream_mode="updates"
+    G-->>U: chunk — the model node finished
+    M->>T: write_todos — three steps, all pending
+    G-->>U: chunk with "todos" — revision 1 → todo_snapshots
+    Note over U,G: every revision is saved<br/>so Step 5 can replay them
+    M->>T: write_todos — statuses updated as work proceeds
+    G-->>U: chunk with "todos" — revision 2 → todo_snapshots
+    G-->>U: final chunk — the answer text

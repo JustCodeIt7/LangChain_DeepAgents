@@ -1,0 +1,23 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 60, "padding": 18, "wrappingWidth": 900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    subgraph s4["Step 4 — lookup_product: return real data"]
+        direction TB
+        r1["return {'price': 24.5,<br/>'in_stock': False}"]:::code
+        r2["<b>Data the model can reason over.</b><br/>Unknown product? return<br/>{'error': ...} — never raise"]:::win
+        r1 --> r2
+    end
+    subgraph s5["Step 5 — convert_temperature: constrain the input"]
+        direction TB
+        l1["scale: Literal['C', 'F']"]:::code
+        l2["<b>An enum in the schema.</b><br/>The model can only<br/>pass C or F"]:::win
+        l1 --> l2
+    end
+    subgraph s6["Step 6 — estimate_delivery: await inside a tool"]
+        direction TB
+        a1["await asyncio.sleep(0.2)"]:::code
+        a2["<b>I/O without blocking.</b><br/>The event loop keeps<br/>the agent moving"]:::win
+        a1 --> a2
+    end
+    s4 ~~~ s5 ~~~ s6

@@ -1,0 +1,9 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef step fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    a["<b>Steps 1–2 · Add a checkpointer</b><br/>InMemorySaver +<br/>thread_id in config"]:::step
+    b["<b>Step 3 · Same thread</b><br/>turn 2 on 'alice'<br/>remembers 42"]:::step
+    c["<b>Step 4 · New thread</b><br/>'bob' asks the same<br/>question, knows nothing"]:::step
+    d["<b>Step 5 · Inspect</b><br/>get_state() reads back<br/>stored messages"]:::win
+    a --> b --> c --> d

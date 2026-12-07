@@ -1,0 +1,14 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    f1["<b>title</b><br/>Field(description=<br/>'The title of the book...')"]:::code
+    f2["<b>rating</b><br/>Field(description=<br/>'A rating from 1 to 5...')"]:::code
+    f3["<b>one_liner</b><br/>Field(description=<br/>'A single sentence...')"]:::code
+    s["<b>descriptions ship in the schema</b><br/>per-field instructions<br/>the model reads"]:::idea
+    m["<b>the model fills each field</b><br/>flat scalars keep small<br/>models reliable"]:::win
+    f1 --> s
+    f2 --> s
+    f3 --> s
+    s --> m

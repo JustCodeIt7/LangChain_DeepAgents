@@ -1,0 +1,10 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    f["<b>create_file_data(content)</b><br/>builds the FileData entry:<br/>content + timestamps + encoding"]:::code
+    d["<b>seed_files dict</b><br/>/notes/todo.md · /notes/ideas.md<br/>path to FileData"]:::code
+    i["<b>the invoke input</b><br/>messages + files keys<br/>NOT the agent constructor"]:::idea
+    n["<b>StateBackend reads state</b><br/>the agent sees the seeded files<br/>nothing touches your disk"]:::win
+    f --> d --> i --> n

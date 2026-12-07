@@ -1,0 +1,9 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 55, "rankSpacing": 70, "padding": 18, "wrappingWidth": 900}}}%%
+flowchart LR
+    classDef step fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    a["<b>Step 2 · A risky tool</b><br/>send_email(to, body)"]:::step
+    b["<b>Step 3 · Gate it</b><br/>interrupt_on={'send_email': True}<br/>checkpointer=InMemorySaver()"]:::step
+    c["<b>Step 4 · The helper</b><br/>run_with_decision() inspects<br/>the pause, then resumes"]:::step
+    d["<b>Steps 5–7 · You decide</b><br/>approve · reject · edit · respond"]:::win
+    a --> b --> c --> d

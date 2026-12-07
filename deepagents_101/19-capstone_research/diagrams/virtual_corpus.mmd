@@ -1,0 +1,11 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    c["<b>CORPUS dict</b><br/>/corpus/solar.md<br/>/corpus/wind.md<br/>/corpus/storage.md"]:::code
+    seed["<b>create_file_data(text)</b><br/>wrap each file's content"]:::code
+    f1["<b>seed_files</b><br/>passed as the 'files'<br/>key of the payload"]:::code
+    sb["<b>StateBackend</b><br/>the agent's world, in memory:<br/>ls sees the corpus ·<br/>analyst reads it ·<br/>/report.md written back"]:::idea
+    fs["<b>final_state['files']</b><br/>/corpus/* + /report.md<br/>no internet, fully reproducible"]:::win
+    c --> seed --> f1 --> sb --> fs
