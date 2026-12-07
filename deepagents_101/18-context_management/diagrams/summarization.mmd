@@ -1,6 +1,15 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
 flowchart LR
-    h["Growing message history"] --> t{"trigger reached?<br/>default ~85% of context<br/>demo: ('messages', 4)"}
-    t -->|no| pass["Pass through unchanged"]
-    t -->|yes| sum["Summarize the OLD turns into one compact summary"]
-    sum --> keep["Keep the newest verbatim<br/>keep=('messages', 2)"]
-    keep --> out["Shorter history, same knowledge"]
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    w["<b>Why force it early?</b><br/>the built-in fires near<br/>~85% of the context limit —<br/>too late to demo"]:::idea
+    mw["<b>Your own instance</b><br/>SummarizationMiddleware(<br/>model=MODEL, ...)"]:::code
+    t["<b>trigger = ('messages', 4)</b><br/>WHEN: once history<br/>exceeds 4 messages"]:::code
+    k["<b>keep = ('messages', 2)</b><br/>WHAT survives: the 2<br/>newest messages, verbatim"]:::code
+    r["<b>Replacement, not stacking</b><br/>same .name as the built-in —<br/>deepagents swaps the default"]:::idea
+    c["<b>One shared history</b><br/>InMemorySaver checkpointer<br/>thread_id 'trip-planning' —<br/>every turn lands in one thread"]:::code
+    w --> mw
+    mw --> t
+    mw --> k
+    mw --> r
+    mw --> c

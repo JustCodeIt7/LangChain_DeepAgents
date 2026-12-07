@@ -1,10 +1,12 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "actorBkg": "#161b22", "actorBorder": "#58a6ff", "actorTextColor": "#e6edf3", "actorLineColor": "#8b949e", "signalColor": "#8b949e", "signalTextColor": "#e6edf3", "labelBoxBkgColor": "#161b22", "labelBoxBorderColor": "#58a6ff", "labelTextColor": "#e6edf3", "loopTextColor": "#d29922", "noteBkgColor": "#161b22", "noteTextColor": "#e6edf3", "noteBorderColor": "#d29922", "fontSize": "22px"}}}%%
 sequenceDiagram
-    participant U as User
+    participant U as You
     participant A as Agent
-    participant F as Backend (/skills)
-    Note over A: system prompt holds only name + description
-    U->>A: "Write release notes for 2.1.0 from these changes"
-    A->>A: match request against the skill description
+    participant F as FilesystemBackend
+    note over A: the system prompt carries only<br/>name + description of each skill
+    U->>A: "Write release notes for v2.1.0" + the changes
+    note over A: the request matches the<br/>release-notes description
     A->>F: read_file /skills/release-notes/SKILL.md
-    F-->>A: full instructions (loaded ONLY now)
-    A-->>U: notes in the skill's house style
+    F-->>A: the full instructions enter context
+    A-->>U: notes in the skill's house style<br/>## v2.1.0 — Added / Fixed / Changed
+    note over A,F: 50 skills = 50 short descriptions,<br/>not 50 full files — context stays small

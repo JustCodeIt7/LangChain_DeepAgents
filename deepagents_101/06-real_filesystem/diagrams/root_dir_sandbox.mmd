@@ -1,0 +1,9 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    b["<b>FilesystemBackend</b><br/>root_dir = ./workspace<br/>virtual_mode = True"]:::code
+    r["<b>root_dir scopes everything</b><br/>the agent path /shopping.md<br/>means workspace/shopping.md"]:::idea
+    g["<b>virtual_mode blocks escapes</b><br/>../ and ~/ are refused<br/>the agent cannot wander out"]:::win
+    b --> r --> g

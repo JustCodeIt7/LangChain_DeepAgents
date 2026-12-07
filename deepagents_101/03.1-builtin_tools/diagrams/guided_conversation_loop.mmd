@@ -1,0 +1,15 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
+sequenceDiagram
+    participant U as You
+    participant A as Agent
+    participant W as Workspace
+    U->>A: turn 1 — plan the items, ls data, read fruits.txt
+    A->>W: write_todos · ls · read_file
+    W-->>A: fruits.txt — apple, banana, cherry
+    A-->>U: the answer — the plan stays in message history
+    Note over U,A: main() replays the full history each turn<br/>so the todo list and prior results stay in context
+    U->>A: turn 4 — delegate counting, delete veggies.txt, finish todos
+    A->>W: task · delete
+    W-->>A: subagent result · file removed
+    A-->>U: summary of the run
+    Note over U,A: final coverage report — tool_names()<br/>scores yes/no against BUILT_INS

@@ -1,7 +1,10 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
 flowchart LR
-    subgraph off["Default — no middleware"]
-        a1["create_deep_agent(model=...)"] --> a2["no write_todos tool<br/>lean agent"]
-    end
-    subgraph on["Opt in"]
-        b1["middleware=[TodoListMiddleware()]"] --> b2["write_todos tool attached<br/>todos key added to state"]
-    end
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    a1["<b>Without middleware — the 0.7 default</b><br/>create_deep_agent(model=MODEL)"]:::code
+    a1 --> a2["<b>No write_todos tool</b><br/>the planning tool simply<br/>does not exist"]:::idea
+    b1["<b>Opt in with one line</b><br/>middleware=[TodoListMiddleware()]"]:::code
+    b1 --> b2["<b>write_todos attached</b><br/>a 'todos' key is added<br/>to the agent state"]:::win
+    b2 --> c["<b>The system_prompt steers it</b><br/>'For any multi-step request, FIRST<br/>call write_todos, update it as you go'"]:::win

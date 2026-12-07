@@ -1,6 +1,16 @@
-flowchart TB
-    s["agent.stream(payload, stream_mode=...)"] --> u["'updates'<br/>{node_name: state_update}<br/>one chunk per graph step"]
-    s --> m["'messages'<br/>(message_chunk, metadata) TUPLES<br/>token by token"]
-    s --> v["'values'<br/>the full state after each step<br/>used in ep. 19"]
-    u --> ui1["Progress UI:<br/>Thinking… Calling add… Done"]
-    m --> ui2["Chat UI:<br/>text appearing as it is generated"]
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    p["<b>One agent</b><br/>math helper + add tool<br/>QUESTION: 128 + 349"]:::code
+    s["<b>agent.stream(payload, ...)</b><br/>same call — pick your view"]:::idea
+    u["<b>stream_mode='updates'</b><br/>one chunk per graph step<br/>{node_name: state_update}"]:::code
+    m["<b>stream_mode='messages'</b><br/>(AIMessageChunk, metadata)<br/>one tuple per token"]:::code
+    pu["<b>Progress UI</b><br/>Thinking… → Calling add…<br/>→ Done"]:::win
+    cu["<b>Chat UI</b><br/>tokens appear as the model<br/>writes them"]:::win
+    p --> s
+    s --> u
+    s --> m
+    u --> pu
+    m --> cu

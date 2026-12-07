@@ -1,0 +1,9 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef step fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    a["<b>Steps 1–2 · Setup</b><br/>MODEL + add tool<br/>create_deep_agent(tools=[add])"]:::step
+    b["<b>Step 3 · updates mode</b><br/>one chunk per graph step<br/>{node_name: state_update}"]:::step
+    c["<b>Step 4 · messages mode</b><br/>(chunk, metadata) TUPLES<br/>live tokens for chat UIs"]:::step
+    d["<b>Step 5 · subgraphs=True</b><br/>(namespace, chunk) pairs —<br/>watch subagents work"]:::win
+    a --> b --> c --> d

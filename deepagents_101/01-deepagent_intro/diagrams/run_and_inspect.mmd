@@ -1,0 +1,9 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    q["<b>Step 4 — one invoke</b><br/>agent.invoke({messages: [{role: 'user',<br/>content: 'What is 7 times 6? use your tools'}]})"]:::code
+    q --> g["<b>The graph runs</b><br/>the model reasons and may call tools<br/>until it has an answer"]:::idea
+    g --> s["<b>result — the final state</b><br/>messages: the whole conversation<br/>files: the virtual filesystem (empty here)"]:::idea
+    s --> t["<b>Step 5 — read the trace</b><br/>Human → AI tool calls → Tool results<br/>→ AI final answer"]:::win

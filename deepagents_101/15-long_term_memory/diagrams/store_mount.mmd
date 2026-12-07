@@ -1,6 +1,14 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 55, "rankSpacing": 70, "padding": 18, "wrappingWidth": 900}}}%%
 flowchart LR
-    tools["write_file · read_file"] --> comp["CompositeBackend"]
-    comp -->|"/memories/"| sb["StoreBackend<br/>namespace=('demo-user',)"]
-    comp -->|default| st["StateBackend — discarded after the run"]
-    sb --> store[("InMemoryStore<br/>swap for Postgres in production")]
-    store --> load["memory=['/memories/preferences.md']<br/>injected into the system prompt each run"]
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    comp["<b>CompositeBackend</b><br/>default=StateBackend()"]:::code
+    virt["<b>everywhere else</b><br/>virtual files — gone<br/>when the run ends"]:::idea
+    mem["<b>routes={'/memories/': ...}</b><br/>StoreBackend(store=store,<br/>namespace=lambda runtime: ('demo-user',))"]:::code
+    keep["<b>persists</b><br/>files outlive<br/>the conversation"]:::win
+    prompt["<b>memory=[MEMORY_FILE]</b><br/>reloaded into the system<br/>prompt on EVERY run"]:::win
+    comp --> virt
+    comp --> mem
+    mem --> keep
+    keep --> prompt

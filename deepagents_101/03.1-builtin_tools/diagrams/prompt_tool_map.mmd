@@ -1,0 +1,10 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    p1["<b>Prompt 1</b><br/>plan two items · list data/<br/>· read fruits.txt"]:::code --> t1["write_todos · ls · read_file"]:::win
+    p2["<b>Prompt 2</b><br/>create veggies.txt<br/>edit draft → final"]:::code --> t2["write_file · edit_file"]:::win
+    p3["<b>Prompt 3</b><br/>find .txt files · find 'blue'<br/>run wc -l"]:::code --> t3["glob · grep · execute"]:::win
+    p4["<b>Prompt 4</b><br/>delegate counting · delete veggies.txt<br/>complete the todos"]:::code --> t4["task · delete · write_todos"]:::win
+    p5["<b>Prompt 5</b><br/>remove a file"]:::code --> t5["delete"]:::win
+    p6["<b>Prompt 6</b><br/>list every built-in tool<br/>write tools.md"]:::code --> t6["write_file · edit_file"]:::win

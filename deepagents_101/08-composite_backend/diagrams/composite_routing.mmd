@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    c["<b>CompositeBackend</b><br/>ONE agent, two filesystems<br/>default = StateBackend()<br/>routes = /disk/ to FilesystemBackend"]:::idea
+    subgraph mount["Mount table — longest matching prefix wins"]
+        direction TB
+        m1["<b>/disk/anything</b><br/>FilesystemBackend · root_dir = ./workspace<br/>REAL files — survive the run"]:::win
+        m2["<b>everything else</b><br/>StateBackend — virtual state files<br/>discarded after the run"]:::code
+    end
+    c --> m1
+    c --> m2

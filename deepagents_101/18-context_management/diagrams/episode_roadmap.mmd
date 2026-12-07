@@ -1,0 +1,9 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef step fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    a["<b>Step 2 · Arm the trigger</b><br/>SummarizationMiddleware<br/>trigger 4 · keep 2"]:::step
+    b["<b>Step 3 · Talk long enough</b><br/>5 turns · Japan trip<br/>count plateaus"]:::step
+    c["<b>Step 4 · Inspect survivors</b><br/>summary of early turns<br/>+ recent messages verbatim"]:::step
+    d["<b>Steps 5–6 · Trust it</b><br/>recall still works ·<br/>tool results offloaded too"]:::win
+    a --> b --> c --> d

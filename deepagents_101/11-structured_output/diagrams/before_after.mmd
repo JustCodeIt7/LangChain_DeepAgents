@@ -1,7 +1,18 @@
-flowchart TB
-    subgraph before["Without response_format"]
-        b1["Model returns prose"] --> b2["You regex / string-parse it"] --> b3["Breaks on every rewording"]
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    subgraph bf["without response_format"]
+        direction TB
+        b1["the model returns prose —<br/>'The Hobbit is wonderful,<br/>4 out of 5...'"]:::code
+        b2["you regex-parse the rating<br/>out of the text"]:::idea
+        b1 --> b2
     end
-    subgraph after["With response_format"]
-        a1["Model fills the schema"] --> a2["Pydantic validates it"] --> a3["review.rating — typed, safe, serializable"]
+    subgraph af["with response_format=BookReview"]
+        direction TB
+        c1["the model answers to schema"]:::code
+        c2["result['structured_response']<br/>typed object, validated"]:::win
+        c1 --> c2
     end
+    bf ~~~ af

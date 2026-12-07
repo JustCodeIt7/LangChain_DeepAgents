@@ -1,0 +1,14 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    s["<b>StateBackend</b><br/>virtual fs, no shell"]:::code
+    l["<b>LocalShellBackend</b><br/>FilesystemBackend + real subprocess"]:::code
+    q{"<b>can the backend run a shell?</b>"}:::idea
+    h["<b>execute is hidden</b><br/>asking for it just errors —<br/>a safe default"]:::win
+    e["<b>execute is offered</b><br/>the model can run<br/>real commands"]:::win
+    s --> q
+    l --> q
+    q -->|no| h
+    q -->|yes| e

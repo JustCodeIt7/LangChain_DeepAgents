@@ -1,6 +1,11 @@
-stateDiagram-v2
-    [*] --> pending: write_todos lays out the plan
-    pending --> in_progress: agent starts the step
-    in_progress --> completed: step finished
-    completed --> [*]
-    in_progress --> pending: plan revised mid-run
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef pend fill:#161b22,stroke:#8b949e,stroke-width:2px,color:#e6edf3;
+    classDef prog fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef done fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    p["<b>pending ○</b><br/>write_todos lays out<br/>the whole plan"]:::pend
+    i["<b>in_progress ◐</b><br/>the agent is working<br/>on this step"]:::prog
+    c["<b>completed ●</b><br/>the step is done"]:::done
+    p -->|"the agent starts the step"| i
+    i -->|"the step is finished"| c
+    i -->|"the plan is revised mid-run"| p

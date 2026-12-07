@@ -1,0 +1,14 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","actorBkg":"#161b22","actorBorder":"#58a6ff","actorTextColor":"#e6edf3","actorLineColor":"#8b949e","signalColor":"#8b949e","signalTextColor":"#e6edf3","labelBoxBkgColor":"#161b22","labelBoxBorderColor":"#58a6ff","labelTextColor":"#e6edf3","loopTextColor":"#d29922","noteBkgColor":"#161b22","noteTextColor":"#e6edf3","noteBorderColor":"#d29922","fontSize":"22px"}}}%%
+sequenceDiagram
+    participant U as You
+    participant A as Agent
+    participant S as State files
+    U->>A: invoke with messages + seed_files
+    A->>S: ls
+    S-->>A: /notes/todo.md · /notes/ideas.md
+    A->>S: read_file /notes/todo.md
+    S-->>A: the todo list content
+    A->>S: edit_file — append '- [ ] record episode 5'
+    S-->>A: file updated in state
+    A-->>U: result['files'] + final answer
+    note over A,S: every read and write hits<br/>graph state — never the real disk
