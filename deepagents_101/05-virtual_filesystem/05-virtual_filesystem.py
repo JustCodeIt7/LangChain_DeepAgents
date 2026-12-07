@@ -5,7 +5,6 @@
 - Seed files into the run with `create_file_data` under the `files` key
 - Nothing touches your real disk — perfect for safe experimentation
 
-Run:  python 05-virtual_filesystem.py
 """
 
 # %% Step 1: Imports and setup
@@ -17,26 +16,9 @@ from deepagents.backends.utils import create_file_data  # builds a seed file ent
 from dotenv import load_dotenv
 from rich import print
 
-from langchain_ollama import ChatOllama
-
 load_dotenv()
 
-
-# Choose your LLM provider by commenting/uncommenting:
-#
-# Option 1: Ollama (local)
-# Make sure Ollama is running and you have pulled the model (e.g., ollama pull qwen3.5:2b)
-model = ChatOllama(
-    model=os.getenv("OLLAMA_MODEL", "qwen3.5:2b"),
-    base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
-    temperature=0,  # repeatable output: the run you rehearse is the run you record
-    reasoning=False,  # skip hidden "thinking" tokens: faster, and no empty answers
-)
-#
-# Option 2: OpenRouter
-# from langchain_openrouter import ChatOpenRouter
-# model = ChatOpenRouter(model="meta/muse-spark-1.3-contributor", temperature=0)
-
+# Helper function to normalize message content across providers (str vs content blocks)
 def text_of(message) -> str:
     """Normalize message content across providers (str vs content blocks)."""
     content = message.content
@@ -63,7 +45,7 @@ for path in seed_files:
 # StateBackend() is the default — passing it explicitly just makes it visible.
 # Its files live in the LangGraph state for this run, not on disk.
 agent = create_deep_agent(
-    model=model,
+    model="ollama:gemma4:31b-cloud",
     backend=StateBackend(),
     system_prompt=(
         "You are a file assistant. Use ls, read_file and edit_file to work "
@@ -80,10 +62,12 @@ task = (
     "the line '- [ ] record episode 5' after the line '- [ ] write tutorial'."
 )
 result = agent.invoke({"messages": [{"role": "user", "content": task}], "files": seed_files})
-
+# print(result["messages"])
 # %% Step 5: Which filesystem tools did it reach for?
 print("\n[bold cyan]Filesystem tool calls:[/bold cyan]")
+# Walk the message history to surface every tool invocation made by the agent
 for message in result["messages"]:
+    # Fall back to an empty list for messages without tool calls
     for call in getattr(message, "tool_calls", []) or []:
         print(f"  [green]{call['name']}[/green] {call['args']}")
 
@@ -95,3 +79,14 @@ print(f"[yellow]{final_content}[/yellow]")
 
 print(f"[bold green]Final answer:[/bold green] {text_of(result['messages'][-1])}")
 
+
+# %%
+# Carry the virtual files into a follow-up run by passing them back in under `files`.
+followup = agent.invoke(
+    {
+        "messages": [{"role": "user", "content": "Read /notes/todo.md. How many unchecked items are there?"}],
+        "files": result["files"],  # hand last run's filesystem to this run
+    }
+)
+print(f"[bold green]Follow-up answer:[/bold green] {text_of(followup['messages'][-1])}")
+# %%
