@@ -15,5 +15,6 @@ flowchart LR
         i2["deepagents uses<br/>the instance as-is"]:::idea
         i1 --> i2
     end
+    A ~~~ B
     A --> c["<b>create_deep_agent(model=...)</b><br/>same agent either way —<br/>the string is sugar for init_chat_model"]:::win
     B --> c

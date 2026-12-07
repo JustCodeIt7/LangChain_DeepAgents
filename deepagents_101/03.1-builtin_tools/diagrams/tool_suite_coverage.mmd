@@ -15,6 +15,7 @@ flowchart LR
         direction TB
         w1["write_todos — the planning tool<br/>opt-in since deepagents 0.7"]:::code
     end
+    core ~~~ bck ~~~ mw
     core --> a["<b>One agent, every harness tool</b><br/>file tools + execute + planning<br/>all confined to ./workspace"]:::win
     bck --> a
     mw --> a

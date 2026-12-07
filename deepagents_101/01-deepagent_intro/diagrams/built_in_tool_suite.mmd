@@ -18,6 +18,7 @@ flowchart LR
         t1["task — spawn a subagent<br/>to handle work in isolation (ep. 09)"]:::code
         w1["write_todos — plan multi-step work<br/>(opt-in in 0.7, ep. 04)"]:::code
     end
+    fs ~~~ find ~~~ beyond
     fs --> n["<b>No tools= argument anywhere</b><br/>every deep agent gets all of these<br/>without writing a single tool"]:::win
     find --> n
     beyond --> n
