@@ -1,0 +1,15 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "20px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 60, "padding": 15}}}%%
+flowchart TB
+    subgraph s4["Step 4 — structured return"]
+        direction LR
+        r1["return {'price': 9.99, 'in_stock': False}"] --> r2["The model reasons over real data.<br/>Bad input? return {'error': ...} — never raise"]
+    end
+    subgraph s5["Step 5 — Literal input"]
+        direction LR
+        l1["scale: Literal['C', 'F']"] --> l2["The schema becomes an enum —<br/>the model can only pick C or F"]
+    end
+    subgraph s6["Step 6 — async tool"]
+        direction LR
+        a1["async def estimate_delivery(...)"] --> a2["Awaits I/O inside the tool<br/>without blocking the agent loop"]
+    end
+    s4 ~~~ s5 ~~~ s6

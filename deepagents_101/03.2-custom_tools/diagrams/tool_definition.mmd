@@ -1,10 +1,5 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "20px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 60, "padding": 15}}}%%
 flowchart LR
-    subgraph a["Option A — plain function"]
-        f["def word_count(text: str) -> int<br/>docstring describes it"]
-    end
-    subgraph b["Option B — @tool decorator"]
-        d["@tool<br/>def reverse_text(text: str) -> str<br/>becomes a BaseTool object"]
-    end
-    f --> schema["Tool schema<br/>name · args · description"]
-    d --> schema
-    schema --> model["The model reads this<br/>to decide when to call it"]
+    f["Option A — plain function<br/>def word_count(text: str) -> int"] --> schema["Tool schema<br/>name · args · description<br/>(built from the docstring)"]
+    d["Option B — @tool decorator<br/>def reverse_text(text: str) -> str"] --> schema
+    schema --> model["The model reads the schema<br/>to decide when to call it"]

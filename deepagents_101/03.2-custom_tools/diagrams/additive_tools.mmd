@@ -1,8 +1,5 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "20px"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 60, "padding": 15}}}%%
 flowchart TB
-    subgraph agent["create_deep_agent(tools=[word_count, reverse_text])"]
-        direction LR
-        builtin["Built-in suite<br/>ls · read_file · write_file · edit_file<br/>delete · glob · grep · execute · task"]
-        custom["Your tools<br/>word_count · reverse_text"]
-    end
-    builtin --> all["One combined tool set<br/>tools= ADDS, it never replaces"]
-    custom --> all
+    builtin["Built-in tools<br/>ls · read_file · write_file · edit_file<br/>delete · glob · grep · execute · task"] --> all["create_deep_agent(tools=[...])<br/>The agent sees ONE combined set"]
+    custom["Your custom tools<br/>word_count · reverse_text · lookup_product<br/>convert_temperature · estimate_delivery"] --> all
+    all --> note["tools= ADDS to the built-ins —<br/>it never removes them"]
