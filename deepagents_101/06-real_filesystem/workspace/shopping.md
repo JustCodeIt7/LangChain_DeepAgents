@@ -1,3 +1,3 @@
 # Shopping
-- eggs
 - milk
+- eggs
