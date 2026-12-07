@@ -5,7 +5,7 @@ sequenceDiagram
     participant C as critic subagent
     U->>O: Please critique this sentence
     note over O: description in subagents=[...] tells it<br/>WHEN to delegate
-    O->>C: task tool — description: critique request
+    O->>C: task tool — critique request as description
     note over C: isolated context — its own<br/>system_prompt, its own turns
     C-->>O: three bullet points of feedback
     O-->>U: one-sentence summary of the feedback

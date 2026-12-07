@@ -1,6 +1,13 @@
-flowchart TB
-    pause["Paused before send_email(to, body)"] --> d{"Human decision"}
-    d -->|approve| ap["Tool runs with the ORIGINAL args"]
-    d -->|reject| rj["Tool skipped<br/>your message goes back to the model"]
-    d -->|edit| ed["Tool runs with YOUR args<br/>edited_action={name, args}"]
-    d -->|respond| rs["Tool skipped<br/>your text becomes the tool result"]
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 55, "rankSpacing": 70, "padding": 18, "wrappingWidth": 900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    d["<b>Command(resume=...)</b><br/>decisions is a LIST —<br/>one entry per pending action"]:::code
+    a["<b>approve</b><br/>{'type': 'approve'}<br/>the tool runs,<br/>original args"]:::win
+    r["<b>reject</b><br/>{'type': 'reject', 'message': ...}<br/>tool skipped — your message<br/>goes back to the model"]:::win
+    e["<b>edit</b><br/>{'type': 'edit', 'edited_action': ...}<br/>tool runs with YOUR args"]:::win
+    s["<b>respond</b><br/>{'type': 'respond', 'message': ...}<br/>tool skipped — your text<br/>becomes its result"]:::win
+    d --> a
+    d --> r
+    d --> e
+    d --> s

@@ -1,0 +1,22 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#0d1117","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#58a6ff","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","fontSize":"22px"},"flowchart":{"nodeSpacing":55,"rankSpacing":70,"padding":18,"wrappingWidth":900}}}%%
+flowchart LR
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    subgraph f1["Flavor A — declarative dict (step 3)"]
+        direction TB
+        a1["name · description · system_prompt"]:::code
+        a2["tools=[celsius_to_fahrenheit]"]:::code
+        a3["model=MODEL"]:::code
+        a1 --> a2 --> a3
+    end
+    subgraph f2["Flavor B — CompiledSubAgent (step 4)"]
+        direction TB
+        b1["name · description"]:::code
+        b2["runnable=haiku_graph"]:::code
+        b3["any compiled LangGraph agent,<br/>reused unchanged"]:::idea
+        b1 --> b2 --> b3
+    end
+    t["<b>create_deep_agent(subagents=[converter, poet])</b><br/>both become task-tool targets"]:::win
+    a3 --> t
+    b3 --> t

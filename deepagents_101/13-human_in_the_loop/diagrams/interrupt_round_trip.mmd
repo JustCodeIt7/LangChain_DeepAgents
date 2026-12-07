@@ -1,0 +1,16 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "actorBkg": "#161b22", "actorBorder": "#58a6ff", "actorTextColor": "#e6edf3", "actorLineColor": "#8b949e", "signalColor": "#8b949e", "signalTextColor": "#e6edf3", "labelBoxBkgColor": "#161b22", "labelBoxBorderColor": "#58a6ff", "labelTextColor": "#e6edf3", "loopTextColor": "#d29922", "noteBkgColor": "#161b22", "noteTextColor": "#e6edf3", "noteBorderColor": "#d29922", "fontSize": "22px"}}}%%
+sequenceDiagram
+    participant U as You
+    participant R as run_with_decision
+    participant M as Model
+    participant T as send_email
+    U->>R: task + a fresh thread_id
+    R->>M: agent.invoke(messages)
+    M->>R: tool call send_email(to=alice@example.com)
+    note over R,M: interrupt_on={'send_email': True} fires<br/>BEFORE the tool runs
+    R-->>U: result["__interrupt__"] — pending actions at<br/>interrupts[0].value["action_requests"]
+    U->>R: Command(resume={"decisions": [{"type": "approve"}]})
+    note over R,T: the checkpointer restores the paused run
+    R->>T: send_email runs with the original args
+    T-->>R: "Email delivered to alice@example.com"
+    R-->>U: final answer

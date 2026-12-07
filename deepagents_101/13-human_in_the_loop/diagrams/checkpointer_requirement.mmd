@@ -1,0 +1,11 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d1117", "primaryColor": "#161b22", "primaryTextColor": "#e6edf3", "primaryBorderColor": "#58a6ff", "lineColor": "#8b949e", "clusterBkg": "#161b22", "clusterBorder": "#30363d", "fontSize": "22px"}, "flowchart": {"nodeSpacing": 55, "rankSpacing": 70, "padding": 18, "wrappingWidth": 900}}}%%
+flowchart LR
+    classDef idea fill:#161b22,stroke:#d29922,stroke-width:2px,color:#e6edf3;
+    classDef code fill:#161b22,stroke:#58a6ff,stroke-width:2px,color:#e6edf3;
+    classDef win fill:#161b22,stroke:#3fb950,stroke-width:2px,color:#e6edf3;
+    p["<b>The agent pauses</b><br/>interrupt_on fires mid-run"]:::idea
+    c["<b>checkpointer=InMemorySaver()</b><br/>the paused run is persisted"]:::code
+    r["<b>Command(resume=...)</b><br/>state is restored,<br/>the tool finally runs"]:::win
+    n["<b>No checkpointer?</b><br/>nowhere to save or restore —<br/>the pause cannot be resumed"]:::idea
+    p --> c --> r
+    p -.-> n
