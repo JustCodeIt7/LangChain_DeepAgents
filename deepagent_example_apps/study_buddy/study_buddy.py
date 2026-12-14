@@ -1,5 +1,5 @@
 """
-Study Buddy — App 2 of 3: Subagents That Read Your Files
+Study Buddy — App 2 of 8: Subagents That Read Your Files
 ========================================================
 - `FilesystemBackend`: the agent READS your real notes from disk
 - Subagents: a "summarizer" and a "quizmaster", each with its own job and prompt
@@ -22,6 +22,7 @@ from dotenv import load_dotenv
 from langchain_ollama import ChatOllama
 from rich import print
 from rich.markdown import Markdown
+from rich.markup import escape  # model text may contain [brackets] rich would eat
 
 load_dotenv()
 
@@ -109,14 +110,14 @@ for chunk in agent.stream({"messages": [{"role": "user", "content": request}]},
             for call in getattr(message, "tool_calls", None) or []:
                 if call["name"] == "task":  # the coordinator delegating work
                     who, what = call["args"].get("subagent_type"), call["args"].get("description")
-                    print(f"  [magenta]→ delegating to {who}:[/magenta] {what}")
+                    print(f"  [magenta]→ delegating to {who}:[/magenta] {escape(str(what))}")
                 else:
-                    print(f"  [green]→ {call['name']}[/green] {str(call['args'])[:70]}")
+                    print(f"  [green]→ {call['name']}[/green] {escape(str(call['args'])[:70])}")
             if message.type == "tool" and message.name == "task":  # a subagent reporting back
                 print(f"  [yellow]← subagent answered ({len(message.text)} chars)[/yellow]")
 
 # %% Step 6: Show the finished study guide
-print(f"\n[bold green]Agent:[/bold green] {final.text.strip()}\n")
+print(f"\n[bold green]Agent:[/bold green] {escape(final.text.strip())}\n")
 
 guide = WORKSPACE / "study_guide.md"
 if guide.exists():

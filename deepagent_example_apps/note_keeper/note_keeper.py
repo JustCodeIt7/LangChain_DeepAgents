@@ -1,5 +1,5 @@
 """
-Note Keeper — App 3 of 3: A Chat Assistant That Asks Before It Acts
+Note Keeper — App 3 of 8: A Chat Assistant That Asks Before It Acts
 ===================================================================
 - A chat loop: one agent, many turns
 - Checkpointer + `thread_id`: the agent remembers the conversation
@@ -25,6 +25,7 @@ from langchain_ollama import ChatOllama
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command  # carries your decision back into a paused run
 from rich import print
+from rich.markup import escape  # model text may contain [brackets] rich would eat
 
 load_dotenv()
 
@@ -58,7 +59,8 @@ agent = create_deep_agent(
     checkpointer=InMemorySaver(),  # REQUIRED for interrupts: the paused run is saved here
     system_prompt=(
         "You are a note keeper. Every note is its own NEW file in /, named after its "
-        "topic, like /dentist.md or /groceries.md. Never overwrite a different note.\n"
+        "topic, like /dentist.md or /groceries.md. Never change or delete a note the "
+        "user did not mention.\n"
         "- To save a note, call write_file right away.\n"
         "- To answer a question, first use ls and read_file to look at the notes.\n"
         "- To remove a note, use delete.\n"
@@ -84,7 +86,7 @@ def ask_human(interrupt) -> list[dict]:
     decisions = []
     for action in interrupt.value["action_requests"]:
         args = {k: str(v)[:80] for k, v in action["args"].items()}  # keep long content readable
-        print(f"  [yellow]⏸  agent wants to {action['name']}[/yellow] {args}")
+        print(f"  [yellow]⏸  agent wants to {action['name']}[/yellow] {escape(str(args))}")
         if input("  approve? [y/n] ").strip().lower().startswith("y"):
             decisions.append({"type": "approve"})
         else:
@@ -111,7 +113,7 @@ try:
             decisions = ask_human(result["__interrupt__"][0])
             result = agent.invoke(Command(resume={"decisions": decisions}), config)
 
-        print(f"[bold green]agent>[/bold green] {result['messages'][-1].text.strip()}\n")
+        print(f"[bold green]agent>[/bold green] {escape(result['messages'][-1].text.strip())}\n")
 except (EOFError, KeyboardInterrupt):  # ctrl+d / ctrl+c quit cleanly, even mid-approval
     pass
 

@@ -1,5 +1,5 @@
 """
-Trip Planner — App 1 of 3: Tools, Planning, and Files
+Trip Planner — App 1 of 8: Tools, Planning, and Files
 =====================================================
 - `create_deep_agent()`: one call builds a full agent harness
 - Custom tools: plain Python functions the model can call
@@ -23,8 +23,10 @@ from deepagents.backends import FilesystemBackend
 from dotenv import load_dotenv
 from langchain.agents.middleware import TodoListMiddleware
 from langchain_ollama import ChatOllama
+from langgraph.errors import GraphRecursionError
 from rich import print
 from rich.markdown import Markdown
+from rich.markup import escape  # model text may contain [brackets] rich would eat
 
 load_dotenv()
 
@@ -91,10 +93,10 @@ agent = create_deep_agent(
     backend=FilesystemBackend(root_dir=TRIPS_DIR, virtual_mode=True),
     system_prompt=(
         "You are a weekend trip planner. Work in this order:\n"
-        "1. Make a short plan with write_todos.\n"
+        "1. Call write_todos ONCE with 3 steps: weather, attractions, itinerary.\n"
         "2. Call get_weather and find_attractions for the city.\n"
-        "3. Save a Saturday/Sunday itinerary in markdown with write_file to /<city>.md "
-        "(lowercase city name). Pick indoor places on rainy days.\n"
+        "3. Call write_file to save a Saturday/Sunday itinerary in markdown, named after "
+        "the city in lowercase (Seattle -> /seattle.md). Pick indoor places on rainy days.\n"
         "4. Reply with a two-sentence summary."
     ),
 )
@@ -103,16 +105,19 @@ agent = create_deep_agent(
 STATUS_ICON = {"pending": "○", "in_progress": "◐", "completed": "●"}
 
 
-def show_step(message) -> None:
-    """Print the tool calls inside one streamed message so viewers see the agent work."""
-    for call in getattr(message, "tool_calls", None) or []:
-        if call["name"] == "write_todos":  # render the plan as a checklist
-            print("  [bold magenta]plan:[/bold magenta]")
-            for todo in call["args"].get("todos", []):
-                print(f"    {STATUS_ICON.get(todo['status'], '?')} {todo['content']}")
-        else:
-            args = {k: str(v)[:60] for k, v in call["args"].items()}  # trim long file bodies
-            print(f"  [green]→ {call['name']}[/green] {args}")
+def show_step(update: dict) -> None:
+    """Print one streamed step: its tool calls, then the plan if the step changed it."""
+    for message in update.get("messages", []):
+        for call in getattr(message, "tool_calls", None) or []:
+            if call["name"] != "write_todos":  # the plan is printed from state below
+                args = {k: str(v)[:60] for k, v in call["args"].items()}  # trim file bodies
+                print(f"  [green]→ {call['name']}[/green] {escape(str(args))}")
+    # Read the plan from agent STATE, not from the raw tool call: state only ever holds
+    # the validated list, while a small model's first write_todos attempt can be malformed.
+    if update.get("todos"):
+        print("  [bold magenta]plan:[/bold magenta]")
+        for todo in update["todos"]:
+            print(f"    {STATUS_ICON.get(todo['status'], '?')} {escape(todo['content'])}")
 
 
 request = " ".join(sys.argv[1:]) or "Plan a weekend in Seattle."
@@ -120,18 +125,23 @@ print(f"[bold cyan]You:[/bold cyan] {request}\n")
 
 final = None
 started = time.time()  # lets us show only the file THIS run wrote
-# "updates" yields one {node_name: state_update} chunk per step of the agent loop
-for chunk in agent.stream({"messages": [{"role": "user", "content": request}]},
-                          stream_mode="updates"):
-    for update in chunk.values():
-        if not isinstance(update, dict):  # some middleware steps return no update
-            continue
-        for message in update.get("messages", []):
-            show_step(message)
-            final = message
+try:
+    # "updates" yields one {node_name: state_update} chunk per step of the agent loop.
+    # recursion_limit caps the steps: a small model can get stuck re-planning forever.
+    for chunk in agent.stream({"messages": [{"role": "user", "content": request}]},
+                              {"recursion_limit": 40}, stream_mode="updates"):
+        for update in chunk.values():
+            if not isinstance(update, dict):  # some middleware steps return no update
+                continue
+            show_step(update)
+            final = (update.get("messages") or [final])[-1]  # newest message so far
+except GraphRecursionError:
+    final = None
+    print("\n[red]Gave up after too many steps. Try OLLAMA_MODEL=qwen3.5:4b.[/red]")
 
 # %% Step 5: Show the result
-print(f"\n[bold green]Agent:[/bold green] {final.text.strip()}")
+if final is not None:
+    print(f"\n[bold green]Agent:[/bold green] {escape(final.text.strip())}")
 
 for trip_file in TRIPS_DIR.glob("*.md"):
     if trip_file.stat().st_mtime < started:  # skip itineraries from earlier runs
